@@ -99,6 +99,64 @@ details.sc[open] .car{transform:rotate(180deg);background:var(--r10);color:var(-
 .sc .acts{display:flex;justify-content:flex-end}
 .more{margin-top:14px}
 .empty{padding:40px 0;text-align:center;color:var(--ink-2)}
+
+/* ONE en casos reales: tarjetas desplegables con etiquetas de área, módulos y estado */
+.cases-sub{font-size:14px;color:var(--ink-2);margin:0 0 14px;max-width:72ch}
+.csl{display:grid;gap:12px}
+details.cs{background:var(--panel);border:1px solid var(--line);border-radius:20px;transition:border-color .15s}
+details.cs:hover,details.cs[open]{border-color:var(--r40)}
+details.cs>summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:20px 22px}
+details.cs>summary::-webkit-details-marker{display:none}
+details.cs>summary:focus-visible{outline:3px solid rgba(255,53,94,.3);outline-offset:2px;border-radius:20px}
+details.cs[open] .car{transform:rotate(180deg);background:var(--r10);color:var(--r140);border-color:var(--r10)}
+.cs .sh{display:grid;gap:12px;min-width:0}
+.cs .ctags{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.cs .ctags li{font-size:14px;font-weight:500;line-height:1;letter-spacing:-0.01em;border-radius:999px;padding:9px 15px;background:var(--m20);color:var(--ink);white-space:nowrap}
+.cs .ctags li.area{background:var(--ink);color:var(--bg)}
+.cs .ctags li.live{background:var(--r40);color:#25253D}
+.cs .ct{font-size:clamp(21px,2.6vw,30px);font-weight:500;letter-spacing:-0.035em;line-height:1.1}
+.cb{margin:0 22px;padding:20px 0 24px;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(18px,3vw,36px);align-items:start}
+.cb.solo{grid-template-columns:minmax(0,1fr)}
+.cb.solo .ccol{max-width:72ch}
+.ccol,.cmedia{display:grid;gap:18px;min-width:0;align-content:start}
+.cb .lbl{margin:0 0 6px;font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--r140)}
+.cb p{font-size:15px;line-height:1.5}
+.cb .wow{font-size:18px;line-height:1.35;font-weight:500;letter-spacing:-0.015em}
+.cb ol.cst{list-style:none;margin:0;padding:0;display:grid;gap:9px;counter-reset:cs}
+.cb ol.cst li{counter-increment:cs;display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15px;line-height:1.45}
+.cb ol.cst li::before{content:counter(cs);width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:12px;font-weight:500;display:grid;place-items:center;margin-top:1px}
+.cb ul.cpl{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.cb .cnote{font-size:14px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
+.cb .cred{display:inline-flex;font-size:14px;font-weight:500;background:var(--ink-50);border-radius:8px;padding:6px 10px}
+.vbox{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--ink-50);border:1px solid var(--line)}
+.vbox.watch{display:block;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
+.vbox.watch:hover{border-color:var(--r40);background:var(--r10)}
+.vbox.watch:focus-visible{outline:3px solid rgba(255,53,94,.3);outline-offset:2px}
+.vbox .soon,.vbox .go{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:16px;color:var(--ink)}
+.vbox .go svg{color:var(--r140)}
+.vbox .soon svg,.vbox .go svg{position:absolute;top:16px;left:16px}
+.vbox .soon strong,.vbox .go strong{font-size:15px;font-weight:500}
+.vbox .soon span,.vbox .go span{font-size:13px;color:var(--ink-2)}
+details.cp{border:1px solid var(--line);border-radius:12px}
+details.cp>summary{list-style:none;cursor:pointer;padding:12px 14px;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:12px;align-items:center}
+details.cp>summary::-webkit-details-marker{display:none}
+details.cp>summary::after{content:"+";font-size:20px;line-height:1;color:var(--r140)}
+details.cp[open]>summary::after{content:"\2212"}
+.cp .cpb{padding:0 14px 14px;display:grid;gap:10px}
+.cp .cpb .meta{font-size:13px;color:var(--ink-2)}
+.cp pre{margin:0;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;background:var(--ink-50);border-radius:8px;padding:12px}
+.cp .copy{grid-row:auto;grid-column:auto;justify-self:start}
+.cprev{grid-column:1/-1;display:grid;gap:8px}
+.cprev .shift-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.cprev .shift{min-width:760px}
+.cprev .shift svg{display:block;width:100%;height:auto}
+.cprev .cap{font-size:13px;color:var(--ink-2)}
+@media (max-width:820px){
+  .cb{grid-template-columns:minmax(0,1fr);margin:0 16px}
+  .cmedia{order:-1}
+  details.cs>summary{padding:16px}
+  .cs .ctags li{font-size:12.5px;padding:7px 12px}
+}
 [hidden]{display:none!important}
 
 @media (max-width:1100px){ .roles{grid-template-columns:repeat(4,minmax(0,1fr))} }
@@ -165,16 +223,19 @@ details.sc[open] .car{transform:rotate(180deg);background:var(--r10);color:var(-
 <script src="site.js"></script>
 <script src="names.js"></script>
 <script src="data.js"></script>
+<script src="cases.js"></script>
 <script>
 (function () {
   const lang = SITE.lang;
   SITE.theme(document.getElementById('themeBtn')); SITE.langSelect(document.getElementById('langSel'));
   document.documentElement.lang = lang;
-  const s = document.createElement('script');
-  s.src = 'i18n/' + lang + '.js';
-  s.onload = start;
-  s.onerror = () => { const f = document.createElement('script'); f.src = 'i18n/en.js'; f.onload = start; document.body.appendChild(f); };
-  document.body.appendChild(s);
+  /* textos de la página (i18n/) y de los casos reales (cases/); si falta el idioma, inglés */
+  let waiting = 2;
+  const ready = () => { if (--waiting === 0) start(); };
+  const load = (dir, ok) => { const s = document.createElement('script'); s.src = dir + lang + '.js'; s.onload = ok;
+    s.onerror = () => { const f = document.createElement('script'); f.src = dir + 'en.js'; f.onload = ok; f.onerror = ok; document.body.appendChild(f); };
+    document.body.appendChild(s); };
+  load('i18n/', ready); load('cases/', ready);
 
   /* textos propios de esta vista (el resto viene de i18n/<idioma>.js) */
   const XT = {
@@ -229,13 +290,53 @@ details.sc[open] .car{transform:rotate(180deg);background:var(--r10);color:var(-
     const row = p => { const [q, o] = L.p[p.id];
       return `<li class="pr"><p class="q">${fmt(q)}</p>${o ? `<p class="o">${esc(o)}</p>` : ''}<div class="meta"><span class="tag act">${esc(X.a)}</span>${roleTags(p.r)}${where(p)}</div>${copyBtn(q)}</li>`; };
 
+    /* ONE en casos reales: una tarjeta desplegable por caso, con el vídeo y el prompt a la derecha */
+    const PC = window.PC, CASES = (PC && window.PCASES) || [], CU = PC ? PC.ui : {};
+    const cTx = c => PC.items[c.id];
+    const cText = c => { const t = cTx(c); return [t.title, t.context, t.pain, t.does, t.who, t.wow, ...(t.mods || [])].filter(Boolean).join(' ').toLowerCase(); };
+    const okC = c => st.type === 'all' && byRole(c) && (!st.q || cText(c).includes(st.q));
+    const PLAY = '<svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 12.5v15l12-7.5z" fill="currentColor"/></svg>';
+    const soon = () => `<div class="soon">${PLAY}<strong>${esc(CU.soon)}</strong><span>${esc(CU.soonSub)}</span></div>`;
+    const caseCard = c => { const t = cTx(c), open = st.open.has(c.id);
+      const f = (lb, html) => `<div><p class="lbl">${esc(lb)}</p>${html}</div>`;
+      const list = (a, cls, tag) => `<${tag} class="${cls}">${a.map(x => `<li>${esc(x)}</li>`).join('')}</${tag}>`;
+      const L = [];
+      if (c.ag) {
+        L.push(f(CU.lPain, `<p>${esc(t.pain)}</p>`), f(CU.lDoes, `<p class="wow">${esc(t.does)}</p>`));
+        if (t.credits) L.push(f(CU.lCredits, `<span class="cred">${esc(t.credits)}</span>`));
+      } else {
+        L.push(f(CU.lCase, `<p>${esc(t.context)}</p>`));
+        if (t.steps) L.push(f(CU.lHow, list(t.steps, 'cst', 'ol')));
+        if (t.why) L.push(f(CU.lWhy, list(t.why, 'cpl', 'ul')));
+        if (t.asked) L.push(f(CU.lAsked, list(t.asked, 'cpl', 'ul')));
+        if (t.wow) L.push(f(CU.lWow, `<p class="wow">${esc(t.wow)}</p>`));
+        if (t.who) L.push(f(CU.lWho, `<p>${esc(t.who)}</p>`));
+        if (t.note) L.push(`<p class="cnote">${esc(t.note)}</p>`);
+      }
+      const M = [];
+      if (c.src) { const [from, url, at] = c.src;
+        M.push(`<a class="vbox watch" href="${esc(url)}" target="_blank" rel="noopener"><span class="go">${PLAY}<strong>${esc(CU.watch)}</strong><span>${esc(fill(CU.opensIn, { src: from }))}${at ? ' ' + esc(fill(CU.fromMin, { t: at })) : ''}</span></span></a>`); }
+      else if (!c.preview && c.ag) M.push(`<div class="vbox">${soon()}</div>`);
+      if (t.prompt) M.push(`<details class="cp"><summary>${esc(t.promptLabel || 'Prompt')}</summary><div class="cpb">${t.promptMeta ? `<p class="meta">${esc(t.promptMeta)}</p>` : ''}<pre>${esc(t.prompt)}</pre>${copyBtn(t.prompt, CU.copy)}</div></details>`);
+      const prev = c.preview ? `<div class="cprev"><p class="lbl">${esc(CU.lResult)}</p><div class="shift-scroll"><div class="shift" data-svg="${esc(c.preview)}"></div></div><p class="cap">${esc(CU.previewCap)}</p></div>` : '';
+      const tags = `<ul class="ctags"><li class="area">${esc(PC.areas[c.a])}</li>${t.mods.map(m => `<li>${esc(m)}</li>`).join('')}${c.live ? `<li class="live">${esc(CU.live)}</li>` : ''}</ul>`;
+      return `<details class="cs" data-id="${c.id}" ${open ? 'open' : ''}><summary><span class="sh">${tags}<span class="ct">${esc(t.title)}</span></span><span class="car" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
+        <div class="cb${M.length ? '' : ' solo'}"><div class="ccol">${L.join('')}</div>${M.length ? `<div class="cmedia">${M.join('')}</div>` : ''}${prev}</div></details>`; };
+    /* la vista de turnos solo se carga al abrir la tarjeta */
+    function wake(d) {
+      d.querySelectorAll('[data-svg]').forEach(h => { const u = h.dataset.svg; h.removeAttribute('data-svg');
+        fetch(u).then(r => r.ok ? r.text() : '').then(svg => { if (svg.startsWith('<svg')) h.innerHTML = svg; }).catch(() => {}); });
+    }
+
     function render() {
-      const cntR = r => D.scenarios.filter(x => byRole(x, r)).length + D.prompts.filter(p => byRole(p, r)).length;
+      const cntR = r => D.scenarios.filter(x => byRole(x, r)).length + D.prompts.filter(p => byRole(p, r)).length + CASES.filter(c => byRole(c, r)).length;
       $('roles').innerHTML = [[null, U.everyone, X.d.all], ...ROLES.map(([r, n]) => [r, n, X.d[r]])].map(([r, n, d]) => { const c = cntR(r);
         return `<button class="rc" type="button" data-role="${r || ''}" aria-pressed="${st.role === r}" ${c ? '' : 'disabled'}><span class="t"><span>${esc(n)}</span><span class="n">${c}</span></span><span class="d">${esc(d)}</span></button>`; }).join('');
       const S = D.scenarios.filter(okS), P = D.prompts.filter(okP);
       const mods = D.hubs.map(h => ({ id: h.id, name: hubName(h.id), n: S.filter(x => x.h === h.id).length + P.filter(p => p.h === h.id).length }));
+      const C = CASES.filter(okC);
       let html = '';
+      if (C.length) html += `<section class="mod" id="m-casos"><h3>${esc(CU.title)} <span class="n">${esc(C.length === 1 ? CU.one : fill(CU.many, { n: C.length }))}</span></h3><p class="cases-sub">${esc(CU.sub)}</p><div class="csl">${C.map(caseCard).join('')}</div></section>`;
       D.hubs.forEach(hub => {
         const hs = S.filter(x => x.h === hub.id), hp = P.filter(p => p.h === hub.id); if (!hs.length && !hp.length) return;
         html += `<section class="mod" id="m-${hub.id}"><h3>${esc(hubName(hub.id))} <span class="n">${esc([hs.length ? hs.length + ' ' + X.scen.toLowerCase() : '', hp.length ? hp.length + ' ' + X.acts.toLowerCase() : ''].filter(Boolean).join(' · '))}</span></h3>`;
@@ -249,8 +350,10 @@ details.sc[open] .car{transform:rotate(180deg);background:var(--r10);color:var(-
         html += '</section>';
       });
       $('content').innerHTML = html;
-      $('empty').hidden = !!(S.length || P.length);
-      $('side').innerHTML = `<span class="lb">${esc(X.mods)}</span><a href="#top" data-go="top" class="on"><span>${esc(X.allMods)}</span><span class="n">${S.length + P.length}</span></a><hr>` +
+      document.querySelectorAll('details.cs[open]').forEach(wake);
+      $('empty').hidden = !!(S.length || P.length || C.length);
+      $('side').innerHTML = `<span class="lb">${esc(X.mods)}</span><a href="#top" data-go="top" class="on"><span>${esc(X.allMods)}</span><span class="n">${S.length + P.length + C.length}</span></a><hr>` +
+        (CASES.length ? `<a href="#m-casos" data-go="m-casos" class="${C.length ? '' : 'off'}" ${C.length ? '' : 'aria-disabled="true" tabindex="-1"'}><span>${esc(CU.nav)}</span><span class="n">${C.length}</span></a>` : '') +
         mods.map(m => `<a href="#m-${m.id}" data-go="m-${m.id}" class="${m.n ? '' : 'off'}" ${m.n ? '' : 'aria-disabled="true" tabindex="-1"'}><span>${esc(m.name)}</span><span class="n">${m.n}</span></a>`).join('');
       $('sum').textContent = fill(X.sumS, { s: S.length, a: P.length, r: st.role ? roleName(st.role) : U.everyone.toLowerCase(), m: mods.filter(m => m.n).length });
       $('seg').innerHTML = [['all', X.all], ['s', X.scen], ['a', X.acts]].map(([k, n]) => `<button type="button" data-type="${k}" aria-pressed="${st.type === k}">${esc(n)}</button>`).join('');
@@ -267,7 +370,8 @@ details.sc[open] .car{transform:rotate(180deg);background:var(--r10);color:var(-
     }
     let raf; addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(spy); }, { passive: true });
 
-    document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.sc')) { if (d.open) st.open.add(d.dataset.id); else st.open.delete(d.dataset.id); } }, true);
+    document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.sc, details.cs')) { if (d.open) st.open.add(d.dataset.id); else st.open.delete(d.dataset.id);
+      if (d.open && d.matches('details.cs')) wake(d); } }, true);
     document.addEventListener('click', e => {
       const go = e.target.closest('#side a'); if (go) { e.preventDefault(); const id = go.dataset.go;
         const t = id === 'top' ? document.querySelector('.who') : $(id);
