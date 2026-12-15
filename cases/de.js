@@ -22,9 +22,7 @@ window.PC = {
   "previewCap": "Die von ONE erstellte Ansicht, mit Beispieldaten und auf Deutsch wie im ursprünglichen Fall. Fahren Sie mit der Maus über die Balken, um Schichtname und Standort zu sehen.",
   "one": "1 Fall",
   "many": "{n} Fälle",
-  "watch": "Video ansehen",
-  "opensIn": "Öffnet sich in {src}, mit deinem Factorial-Konto.",
-  "fromMin": "Ab Minute {t}."
+  "openIn": "In {src} öffnen"
  },
  "areas": {
   "it": "IT",

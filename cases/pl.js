@@ -22,9 +22,7 @@ window.PC = {
   "previewCap": "Widok przygotowany przez ONE, z przykładowymi danymi i po niemiecku, jak w oryginalnym przypadku. Najedź kursorem na paski, aby zobaczyć nazwę zmiany i lokalizację.",
   "one": "1 przypadek",
   "many": "Przypadki: {n}",
-  "watch": "Obejrzyj wideo",
-  "opensIn": "Otwiera się w {src}, na Twoim koncie Factorial.",
-  "fromMin": "Od minuty {t}."
+  "openIn": "Otwórz w {src}"
  },
  "areas": {
   "it": "IT",

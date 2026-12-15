@@ -22,9 +22,7 @@ window.PC = {
   "previewCap": "The view built by ONE, with sample data and in German, as in the original case. Hover over the bars to see the shift name and location.",
   "one": "1 case",
   "many": "{n} cases",
-  "watch": "Watch the video",
-  "opensIn": "Opens in {src}, with your Factorial account.",
-  "fromMin": "From minute {t}."
+  "openIn": "Open in {src}"
  },
  "areas": {
   "it": "IT",

@@ -119,14 +119,14 @@ details.sc[open] .car{transform:rotate(180deg);background:var(--r10);color:var(-
 .cb .cnote{font-size:13.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:12px}
 .cb .cred{display:inline-flex;font-size:13px;font-weight:500;background:var(--ink-50);border-radius:8px;padding:6px 10px}
 .vbox{position:relative;width:100%;max-width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--ink-50);border:1px solid var(--line)}
-.vbox.watch{display:block;text-decoration:none;color:var(--ink);transition:border-color .15s,background .15s}
-.vbox.watch:hover{border-color:var(--r40);background:var(--r10)}
-.vbox.watch:focus-visible{outline:3px solid rgba(255,53,94,.3);outline-offset:2px}
-.vbox .soon,.vbox .go{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:16px;color:var(--ink)}
-.vbox .go svg{color:var(--r140)}
-.vbox .soon svg,.vbox .go svg{position:absolute;top:16px;left:16px}
-.vbox .soon strong,.vbox .go strong{font-size:15px;font-weight:500}
-.vbox .soon span,.vbox .go span{font-size:13px;color:var(--ink-2)}
+.vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#25253D}
+.vmedia{display:grid;gap:6px}
+.vopen{justify-self:end;font-size:13px;font-weight:500;color:var(--r140);text-decoration:none}
+.vopen:hover{text-decoration:underline}
+.vbox .soon{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;padding:16px;color:var(--ink)}
+.vbox .soon svg{position:absolute;top:16px;left:16px}
+.vbox .soon strong{font-size:15px;font-weight:500}
+.vbox .soon span{font-size:13px;color:var(--ink-2)}
 details.cp{border:1px solid var(--line);border-radius:12px}
 details.cp>summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:14.5px;font-weight:500;display:flex;justify-content:space-between;gap:12px;align-items:center}
 details.cp>summary::-webkit-details-marker{display:none}
@@ -299,16 +299,18 @@ details.cp[open]>summary::after{content:"\2212"}
         if (t.note) L.push(`<p class="cnote">${esc(t.note)}</p>`);
       }
       const M = [];
-      if (c.src) { const [from, url, at] = c.src;
-        M.push(`<a class="vbox watch" href="${esc(url)}" target="_blank" rel="noopener"><span class="go">${PLAY}<strong>${esc(CU.watch)}</strong><span>${esc(fill(CU.opensIn, { src: from }))}${at ? ' ' + esc(fill(CU.fromMin, { t: at })) : ''}</span></span></a>`); }
+      /* el vídeo se ve dentro de la ficha con el reproductor de Drive (pide la cuenta de Factorial); debajo, el enlace para abrirlo en Drive */
+      if (c.src) { const [from, url] = c.src, player = url.replace(/\/view$/, '/preview');
+        M.push(`<div class="vmedia"><div class="vbox"><iframe data-src="${esc(player)}" title="${esc(t.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div><a class="vopen" href="${esc(url)}" target="_blank" rel="noopener">${esc(fill(CU.openIn, { src: from }))} ↗</a></div>`); }
       else if (!c.preview && c.ag) M.push(`<div class="vbox">${soon()}</div>`);
       if (t.prompt) M.push(`<details class="cp"><summary>${esc(t.promptLabel || 'Prompt')}</summary><div class="cpb">${t.promptMeta ? `<p class="meta">${esc(t.promptMeta)}</p>` : ''}<pre>${esc(t.prompt)}</pre>${copyBtn(t.prompt, CU.copy)}</div></details>`);
       const prev = c.preview ? `<div class="cprev"><p class="lbl">${esc(CU.lResult)}</p><div class="shift-scroll"><div class="shift" data-svg="${esc(c.preview)}"></div></div><p class="cap">${esc(CU.previewCap)}</p></div>` : '';
       const tags = `<span class="meta">${t.mods.map(m => `<span class="tag">${esc(m)}</span>`).join('')}${c.live ? `<span class="tag live">${esc(CU.live)}</span>` : ''}</span>`;
       return `<details class="sc cs" data-id="${c.id}" ${open ? 'open' : ''}><summary><span class="sh"><span class="dom">${esc(PC.areas[c.a])}</span><span class="tt">${esc(t.title)}</span>${tags}</span><span class="car" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
         <div class="cb${M.length ? '' : ' solo'}"><div class="ccol">${L.join('')}</div>${M.length ? `<div class="cmedia">${M.join('')}</div>` : ''}${prev}</div></details>`; };
-    /* la vista de turnos solo se carga al abrir la tarjeta */
+    /* el vídeo y la vista de turnos solo se cargan al abrir la tarjeta; al cerrarla, el vídeo se descarga para que deje de sonar */
     function wake(d) {
+      d.querySelectorAll('iframe[data-src]').forEach(f => { f.src = f.dataset.src; });
       d.querySelectorAll('[data-svg]').forEach(h => { const u = h.dataset.svg; h.removeAttribute('data-svg');
         fetch(u + '?v=' + V).then(r => r.ok ? r.text() : '').then(svg => { if (svg.startsWith('<svg')) h.innerHTML = svg; }).catch(() => {}); });
     }
@@ -357,7 +359,7 @@ details.cp[open]>summary::after{content:"\2212"}
     let raf; addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(spy); }, { passive: true });
 
     document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.sc, details.cs')) { if (d.open) st.open.add(d.dataset.id); else st.open.delete(d.dataset.id);
-      if (d.open && d.matches('details.cs')) wake(d); } }, true);
+      if (d.matches('details.cs')) { if (d.open) wake(d); else d.querySelectorAll('iframe[data-src]').forEach(f => f.removeAttribute('src')); } } }, true);
     document.addEventListener('click', e => {
       const go = e.target.closest('#side a'); if (go) { e.preventDefault(); const id = go.dataset.go;
         const t = id === 'top' ? document.querySelector('.who') : $(id);

@@ -22,9 +22,7 @@ window.PC = {
   "previewCap": "La vue construite par ONE, avec des données d'exemple et en allemand, comme dans le cas d'origine. Survolez les barres pour voir le nom du poste et le site.",
   "one": "1 cas",
   "many": "{n} cas",
-  "watch": "Voir la vidéo",
-  "opensIn": "S'ouvre dans {src}, avec votre compte Factorial.",
-  "fromMin": "À partir de la minute {t}."
+  "openIn": "Ouvrir dans {src}"
  },
  "areas": {
   "it": "IT",
