@@ -128,17 +128,14 @@ details.sc[open] .car{transform:rotate(180deg);background:var(--r10);color:var(-
 .vbox .soon svg{position:absolute;top:16px;left:16px}
 .vbox .soon strong{font-size:15px;font-weight:500}
 .vbox .soon span{font-size:13px;color:var(--ink-2)}
-details.cp{border:1px solid var(--line);border-radius:12px}
-details.cp>summary{list-style:none;cursor:pointer;padding:11px 14px;font-size:14.5px;font-weight:500;display:flex;justify-content:space-between;gap:12px;align-items:center}
-details.cp>summary::-webkit-details-marker{display:none}
-details.cp>summary::after{content:"+";font-size:20px;line-height:1;color:var(--r140)}
-details.cp[open]>summary::after{content:"\2212"}
-.cp .cpb{padding:0 14px 14px;display:grid;gap:10px}
-.cp .cpb .meta{font-size:13px;color:var(--ink-2)}
+/* el prompt se ve siempre, sin desplegable */
+.cp{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;display:grid;gap:10px}
+.cp .cph{margin:0;font-size:14.5px;font-weight:500}
+.cp .meta{font-size:13px;color:var(--ink-2)}
 .cp pre{margin:0;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.55;background:var(--ink-50);border-radius:8px;padding:12px}
 .cp .copy{grid-row:auto;grid-column:auto;justify-self:start}
 .cprev{grid-column:1/-1;display:grid;gap:8px}
-.cb>details.cp{grid-column:1/-1}
+.cb>.cp{grid-column:1/-1}
 .cprev .shift-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
 .cprev .shift{min-width:760px}
 .cprev .shift svg{display:block;width:100%;height:auto}
@@ -305,7 +302,7 @@ details.cp[open]>summary::after{content:"\2212"}
       if (c.src) { const [from, url] = c.src, player = url.replace(/\/view$/, '/preview');
         M.push(`<div class="vmedia"><div class="vbox"><iframe data-src="${esc(player)}" title="${esc(t.title)}" allow="autoplay; fullscreen" allowfullscreen></iframe></div><a class="vopen" href="${esc(url)}" target="_blank" rel="noopener">${esc(fill(CU.openIn, { src: from }))} ↗</a></div>`); }
       else if (!c.preview && c.ag) M.push(`<div class="vbox">${soon()}</div>`);
-      const pr = !t.prompt ? '' : (`<details class="cp"><summary>${esc(t.promptLabel || 'Prompt')}</summary><div class="cpb">${t.promptMeta ? `<p class="meta">${esc(t.promptMeta)}</p>` : ''}<pre>${esc(t.prompt)}</pre>${copyBtn(t.prompt, CU.copy)}</div></details>`);
+      const pr = !t.prompt ? '' : (`<div class="cp"><p class="cph">${esc(t.promptLabel || 'Prompt')}</p>${t.promptMeta ? `<p class="meta">${esc(t.promptMeta)}</p>` : ''}<pre>${esc(t.prompt)}</pre>${copyBtn(t.prompt, CU.copy)}</div>`);
       const prev = c.preview ? `<div class="cprev"><p class="lbl">${esc(CU.lResult)}</p><div class="shift-scroll"><div class="shift" data-svg="${esc(c.preview)}"></div></div><p class="cap">${esc(CU.previewCap)}</p></div>` : '';
       const tags = `<span class="meta">${t.mods.map(m => `<span class="tag">${esc(m)}</span>`).join('')}${c.live ? `<span class="tag live">${esc(CU.live)}</span>` : ''}</span>`;
       return `<details class="sc cs" data-id="${c.id}" ${open ? 'open' : ''}><summary><span class="sh"><span class="dom">${esc(PC.areas[c.a])}</span><span class="tt">${esc(t.title)}</span>${tags}</span><span class="car" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></summary>
