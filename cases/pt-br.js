@@ -22,9 +22,7 @@ window.PC = {
   "previewCap": "A visualização criada pelo ONE, com dados de exemplo e em alemão, como no caso original. Passe o mouse sobre as barras para ver o nome do turno e o local.",
   "one": "1 caso",
   "many": "{n} casos",
-  "watch": "Assistir ao vídeo",
-  "opensIn": "Abre no {src}, com sua conta Factorial.",
-  "fromMin": "A partir do minuto {t}."
+  "openIn": "Abrir no {src}"
  },
  "areas": {
   "it": "TI",

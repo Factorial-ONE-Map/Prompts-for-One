@@ -22,9 +22,7 @@ window.PC = {
   "previewCap": "La vista creada por ONE, con datos de ejemplo y en alemán, como en el caso original. Pasa el ratón por las barras para ver el nombre del turno y la sede.",
   "one": "1 caso",
   "many": "{n} casos",
-  "watch": "Ver el vídeo",
-  "opensIn": "Se abre en {src}, con tu cuenta de Factorial.",
-  "fromMin": "Desde el minuto {t}."
+  "openIn": "Abrir en {src}"
  },
  "areas": {
   "it": "TI",
